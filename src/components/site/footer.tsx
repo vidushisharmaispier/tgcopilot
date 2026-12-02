@@ -22,7 +22,7 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-[1.25fr_2fr]">
           <div className="flex max-w-sm flex-col gap-6">
             <Logo />
-            <p className="text-[15px] text-muted">TG Copilot is a Telegram advertising agency. We plan, create and manage Telegram Ads campaigns and channel promotions for businesses worldwide.</p>
+            <p className="text-[15px] text-muted">TG Copilot makes a free Chrome extension for Telegram marketing, and offers professional Telegram Ads and channel promotion services for businesses worldwide.</p>
             <ul className="flex flex-col gap-2.5 text-[15px]">
               <li><a href={`mailto:${site.email}`} className="flex items-center gap-2.5 text-ink-2 hover:text-brand"><Mail className="h-4 w-4 text-brand" aria-hidden="true" />{site.email}</a></li>
               <li><a href={telegramUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-ink-2 hover:text-brand"><Send className="h-4 w-4 text-brand" aria-hidden="true" />@{site.telegram}</a></li>

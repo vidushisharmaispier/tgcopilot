@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Bookmark, Calculator, Check, Download, ExternalLink, Eye, GitCompare, Lock, MessageSquareQuote, RefreshCw, ShieldCheck, Minus } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Check, Cloud, Download, FileArchive, Gift, Layers, MessagesSquare } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/button';
 import { Container, Section, SectionHeader } from '@/components/ui/layout';
 import { PageHero } from '@/components/site/page-hero';
@@ -7,68 +8,49 @@ import { BrowserScene } from '@/components/home/extension-section';
 import { FaqList } from '@/components/site/faq-list';
 import { CtaBand } from '@/components/site/cta-band';
 import { FeatureGrid, SectionTitle } from '@/components/site/feature-grid';
-import { site } from '@/data/site';
+import { ExtensionDownloadButton } from '@/components/site/extension-download-button';
+import { extension, extensionFeatures } from '@/data/extension';
+import { getExtensionDownloadUrl } from '@/lib/extension-download';
 
 export const metadata: Metadata = {
-  title: 'Free Chrome Extension for Telegram Channel Research',
-  description: 'See subscriber counts and channel details while you browse Telegram channels, save them to shortlists and request ad quotes in one click.',
+  title: 'Free Chrome Extension for Telegram Marketing',
+  description: 'Add Telegram channels in bulk, fetch channel links automatically, expand with similar channels, save your data automatically and track views. Free to download.',
   alternates: { canonical: '/chrome-extension' },
 };
 
-const features = [
-  { icon: Eye, title: 'Channel details at a glance', text: 'Subscriber count, category and description for public channels on t.me pages.' },
-  { icon: Bookmark, title: 'Save to shortlists', text: 'Add channels to lists that sync with your TG Copilot account.' },
-  { icon: ExternalLink, title: 'Open in Telegram', text: 'Jump from the browser to the channel in your Telegram app.' },
-  { icon: MessageSquareQuote, title: 'Request a quote', text: 'Ask for an ad price on any channel without leaving the page.' },
-  { icon: GitCompare, title: 'Compare channels', text: 'Put saved channels side by side (Pro).' },
-  { icon: Calculator, title: 'Ad cost calculator', text: 'Estimate cost per 1,000 views from price and views (Pro).' },
-];
-
-const tiers: { feature: string; free: boolean; pro: boolean }[] = [
-  { feature: 'Public channel details', free: true, pro: true },
-  { feature: 'Open channel in Telegram', free: true, pro: true },
-  { feature: 'Save channels (up to 20)', free: true, pro: true },
-  { feature: 'Quick marketplace access', free: true, pro: true },
-  { feature: 'Unlimited lists, synced to your account', free: false, pro: true },
-  { feature: 'Advanced analytics and history', free: false, pro: true },
-  { feature: 'Channel comparison', free: false, pro: true },
-  { feature: 'Ad cost calculator', free: false, pro: true },
-];
-
 const install = [
-  { title: 'Open the Chrome Web Store page', text: 'Use the “Add to Chrome” button on this page.' },
-  { title: 'Click “Add to Chrome”', text: 'Confirm the permissions. The extension only reads Telegram channel pages.' },
-  { title: 'Pin it to your toolbar', text: 'Click the puzzle icon in Chrome and pin TG Copilot.' },
-  { title: 'Open any t.me channel', text: 'Click the TG Copilot icon to see the channel’s details.' },
+  { title: 'Download and unzip', text: `Download ${extension.fileName} and extract it to a folder you will keep.` },
+  { title: 'Open chrome://extensions', text: 'Type chrome://extensions in the Chrome address bar and press Enter.' },
+  { title: 'Turn on Developer mode', text: 'Use the switch in the top-right corner of the extensions page.' },
+  { title: 'Click “Load unpacked”', text: 'Select the folder you extracted. TG Copilot now appears in your extensions.' },
+  { title: 'Pin it to your toolbar', text: 'Click the puzzle icon in Chrome and pin TG Copilot so it is always one click away.' },
 ];
 
 const faqs = [
-  { q: 'Is the extension free?', a: 'Yes. The core features are free forever. Pro features are included with Marketplace Pro.' },
-  { q: 'What data does it access?', a: 'Only the Telegram channel page you are viewing, and only when you open the extension. It does not read your Telegram messages or other websites.' },
-  { q: 'Does it work in other browsers?', a: 'It is built for Chrome and works in Chromium browsers such as Edge, Brave and Opera. Other browsers may follow.' },
+  { q: 'Is the extension really free?', a: 'Yes. You can download and use the extension for free. Our professional marketing services are separate and entirely optional.' },
+  { q: 'Why do I need Developer mode?', a: 'The extension is downloaded directly from our website rather than from the Chrome Web Store. Chrome asks you to turn on Developer mode before it loads an extension from a file. You only need to do this once.' },
+  { q: 'Where is my channel data saved?', a: 'Your channel data is saved to the cloud automatically while you work, so your lists are still there the next time you open the extension.' },
+  { q: 'Which browser does it work in?', a: 'The extension is built for Google Chrome on desktop.' },
+  { q: 'Do I need to hire TG Copilot to use it?', a: 'No. The extension works on its own. If you later want a team to plan and run your Telegram campaigns, you can contact us at any time.' },
 ];
 
 export default function ExtensionPage() {
-  const storeUrl = site.chromeStoreUrl;
+  const downloadUrl = getExtensionDownloadUrl();
   return (
     <>
       <PageHero
-        crumbs={[{ label: 'Chrome Extension', href: '/chrome-extension' }]}
+        crumbs={[{ label: 'Free Extension', href: '/chrome-extension' }]}
         kicker="Free Chrome extension"
-        title="Telegram channel insights, right in your browser"
-        description="Check a channel before you buy an ad on it. See its details, save it to a shortlist and request a quote in one click."
-        actions={storeUrl ? (
-          <ButtonLink href={storeUrl} size="lg"><Download className="h-5 w-5" aria-hidden="true" />Add to Chrome, it’s free</ButtonLink>
-        ) : (
-          <>
-            <ButtonLink href="#install" size="lg"><Download className="h-5 w-5" aria-hidden="true" />Add to Chrome, it’s free</ButtonLink>
-            <ButtonLink href="/contact?topic=extension" variant="secondary" size="lg">Get notified at launch</ButtonLink>
-          </>
-        )}
-        aside={<BrowserScene />}
+        title="Telegram marketing, minus the busywork"
+        description="Add channels in bulk, let the extension fetch their links, keep expanding with similar channels and track views. Everything saves automatically."
+        actions={<>
+          <ExtensionDownloadButton />
+          <ButtonLink href="/services" variant="secondary" size="lg">Explore our services</ButtonLink>
+        </>}
+        aside={<BrowserScene autoplay />}
       >
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-ink-2">
-          {[{ i: ShieldCheck, t: 'Minimal permissions' }, { i: Lock, t: 'No access to your messages' }, { i: RefreshCw, t: 'Syncs with your account' }].map((x) => (
+          {[{ i: Gift, t: 'Free to use' }, { i: Layers, t: 'Bulk channel adding' }, { i: Cloud, t: 'Saved automatically' }].map((x) => (
             <li key={x.t} className="flex items-center gap-2"><x.i className="h-5 w-5 text-brand" aria-hidden="true" />{x.t}</li>
           ))}
         </ul>
@@ -76,16 +58,37 @@ export default function ExtensionPage() {
 
       <section className="bg-white py-24 sm:py-28">
         <Container className="flex flex-col gap-12">
-          <SectionTitle align="center" kicker="Features" title="Everything you need to" highlight="vet a channel" />
-          <FeatureGrid items={features} />
+          <SectionTitle align="center" kicker="Features" title="What the extension" highlight="does for you" description="Five features that take the repetitive work out of building and tracking Telegram channel lists." />
+          <FeatureGrid items={extensionFeatures} />
         </Container>
       </section>
 
       <Section tone="mist">
-        <Container className="grid gap-12 lg:grid-cols-2">
-          <div id="install" className="flex flex-col gap-6">
-            <SectionHeader title="Install in under a minute" />
-            {!storeUrl && <p className="rounded-2xl border border-warning/25 bg-warning-soft p-4 text-sm text-warning">The extension is being prepared for the Chrome Web Store. The install link will appear here as soon as it is published.</p>}
+        <Container className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+          <div id="download" className="flex scroll-mt-28 flex-col gap-6">
+            <SectionHeader kicker="Download" title="Get the extension" />
+            <div className="flex flex-col gap-5 rounded-3xl border border-line bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
+              <div className="flex items-center gap-4">
+                <span className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-tg to-brand text-white"><FileArchive className="h-7 w-7" aria-hidden="true" /></span>
+                <span className="leading-tight"><span className="block font-display text-lg font-bold text-ink">{extension.name}</span><span className="text-[15px] text-muted">{extension.fileName} · for Google Chrome</span></span>
+              </div>
+              {downloadUrl ? (
+                <ExtensionDownloadButton className="w-full" label="Download the extension" />
+              ) : (
+                <>
+                  <span className="flex h-14 items-center justify-center gap-2 rounded-[14px] bg-line text-[17px] font-semibold text-muted" aria-disabled="true"><Download className="h-5 w-5" aria-hidden="true" />Download coming soon</span>
+                  <p className="text-sm text-muted">The download will be available here shortly. <Link href="/contact?topic=extension" className="font-semibold text-brand hover:underline">Ask us to send it to you</Link></p>
+                </>
+              )}
+              <ul className="grid gap-2 text-[15px] text-ink-2 sm:grid-cols-2">
+                {['Free to use', 'No sign-up to download', 'Data saved automatically', 'Install once, use any time'].map((t) => (
+                  <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 text-mint" strokeWidth={3} aria-hidden="true" />{t}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div id="install" className="flex scroll-mt-28 flex-col gap-6">
+            <SectionHeader kicker="Install" title="Add it to Chrome in five steps" />
             <ol className="flex flex-col gap-3">
               {install.map((s, i) => (
                 <li key={s.title} className="flex gap-4 rounded-2xl bg-white p-5">
@@ -95,35 +98,31 @@ export default function ExtensionPage() {
               ))}
             </ol>
           </div>
-          <div className="flex flex-col gap-6">
-            <SectionHeader title="Free and Pro" />
-            <div className="overflow-hidden rounded-3xl border border-line bg-white">
-              <table className="w-full text-left text-[15px]">
-                <thead className="bg-mist text-sm"><tr><th scope="col" className="px-5 py-3 font-semibold text-muted">Feature</th><th scope="col" className="px-5 py-3 text-center font-bold">Free</th><th scope="col" className="px-5 py-3 text-center font-bold text-brand">Pro</th></tr></thead>
-                <tbody className="divide-y divide-line">
-                  {tiers.map((t) => (
-                    <tr key={t.feature}>
-                      <th scope="row" className="px-5 py-3 font-medium text-ink-2">{t.feature}</th>
-                      {[t.free, t.pro].map((v, i) => (
-                        <td key={i} className="px-5 py-3 text-center">{v ? <Check className="mx-auto h-5 w-5 text-success" aria-label="Included" /> : <Minus className="mx-auto h-5 w-5 text-line-2" aria-label="Not included" />}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <ButtonLink href="/pricing" variant="secondary" className="w-fit">Compare plans</ButtonLink>
-          </div>
         </Container>
       </Section>
 
       <Section tone="white">
+        <Container>
+          <div className="flex flex-col items-start justify-between gap-6 rounded-[28px] border border-line bg-gradient-to-r from-sky to-violet-soft p-7 sm:flex-row sm:items-center sm:p-9">
+            <div className="flex items-start gap-4">
+              <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-white text-violet shadow-sm"><MessagesSquare className="h-6 w-6" aria-hidden="true" /></span>
+              <div>
+                <p className="font-display text-xl font-bold text-ink">Want experts to run your campaigns?</p>
+                <p className="text-[15px] text-muted">Alongside the free extension, our team offers Telegram Ads management, channel promotion, copywriting and reporting.</p>
+              </div>
+            </div>
+            <ButtonLink href="/services" variant="secondary" className="group">See our services<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></ButtonLink>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="white" className="pt-0 sm:pt-0 lg:pt-0">
         <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.4fr]">
           <SectionHeader kicker="FAQ" title="About the extension" />
           <FaqList items={faqs} />
         </Container>
       </Section>
-      <CtaBand />
+      <CtaBand title="Prefer a team to do it for you?" text="Tell us what you want to promote. We’ll reply within one working day with a plan and a clear quote." primary={{ label: 'Discuss your requirements', href: '/contact' }} secondary={{ label: 'Explore our services', href: '/services' }} />
     </>
   );
 }

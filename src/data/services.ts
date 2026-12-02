@@ -123,7 +123,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: 'How many channels can you check?', a: 'From a handful to hundreds. Larger audits are quoted per batch.' },
-      { q: 'Is there a tool for this?', a: 'Yes. Our free Chrome extension and the Channel Discovery tool help you check channels yourself.' },
+      { q: 'Is there a tool for this?', a: 'Yes. Our free Chrome extension helps you build channel lists in bulk, expand them with similar channels and track views.' },
     ],
     cta: 'Request channel research',
     homepage: true,

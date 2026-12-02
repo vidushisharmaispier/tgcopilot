@@ -13,7 +13,7 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn('flex items-center gap-2.5 rounded-lg', className)} aria-label="TG Copilot home">
+    <Link href="/" className={cn('flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg', className)} aria-label="TG Copilot home">
       <LogoMark />
       <span className="font-display text-[21px] font-bold tracking-[-0.03em] text-ink">TG Copilot</span>
     </Link>

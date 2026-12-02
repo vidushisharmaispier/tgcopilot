@@ -5,9 +5,9 @@
 export const site = {
   name: 'TG Copilot',
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.tgcopilot.com').replace(/\/$/, ''),
-  tagline: 'Telegram advertising, planned and run for you',
+  tagline: 'Free Chrome extension for Telegram marketing, plus expert Telegram advertising services',
   description:
-    'TG Copilot is a Telegram advertising agency and platform. We plan, write, place and optimise Telegram Ads campaigns and channel promotions, with transparent reporting.',
+    'TG Copilot is a free Chrome extension for Telegram marketing: add channels in bulk, fetch channel links automatically, expand with similar channels and track views. Plus professional Telegram Ads and marketing services.',
   email: 'hello@tgcopilot.com', // [CONFIRM] public contact email
   supportEmail: 'support@tgcopilot.com', // [CONFIRM]
   telegram: 'tgcopilot_support', // [CONFIRM] Telegram username without @

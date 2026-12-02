@@ -27,11 +27,11 @@ export function ServicesShowcase() {
       <Container className="relative flex flex-col gap-14">
         <Reveal className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
           <div className="flex max-w-[700px] flex-col gap-4">
-            <p className="text-[15px] font-semibold text-brand">Our services</p>
+            <p className="text-[15px] font-semibold text-brand">Professional services</p>
             <h2 className="text-[34px] font-bold leading-[1.04] tracking-[-0.035em] sm:text-[46px] lg:text-[54px]">
-              Everything your Telegram campaign needs, <span className="text-gradient">under one roof</span>
+              Want experts to run it? <span className="text-gradient">Professional Telegram marketing</span>
             </h2>
-            <p className="text-lg text-muted">Take one service or hand us the whole campaign. Every engagement starts with a free consultation, so you know the plan and the cost before anything goes live.</p>
+            <p className="text-lg text-muted">The extension is free for everyone. When you want a team to plan, write, place and optimise your campaigns, our specialists can take over. Every engagement starts with a free consultation, so you know the plan and the cost first.</p>
           </div>
           <ButtonLink href="/services" variant="secondary" className="group">All services<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></ButtonLink>
         </Reveal>

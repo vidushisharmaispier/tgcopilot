@@ -5,6 +5,7 @@ export interface NavGroup { label: string; href?: string; items?: NavLink[]; foo
 
 export const mainNav: NavGroup[] = [
   { label: 'Home', href: '/' },
+  { label: 'Free Extension', href: '/chrome-extension' },
   {
     label: 'Services',
     href: '/services',
@@ -28,7 +29,6 @@ export const mainNav: NavGroup[] = [
     },
     footer: { label: 'View all services', href: '/services' },
   },
-  { label: 'Chrome Extension', href: '/chrome-extension' },
   { label: 'About Us', href: '/about' },
   {
     label: 'Resources',
@@ -50,7 +50,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       { label: 'Home', href: '/' },
       { label: 'About us', href: '/about' },
-      { label: 'Chrome extension', href: '/chrome-extension' },
+      { label: 'Free Chrome extension', href: '/chrome-extension' },
       { label: 'Pricing', href: '/pricing' },
       { label: 'Contact', href: '/contact' },
       { label: 'Log in', href: '/login' },

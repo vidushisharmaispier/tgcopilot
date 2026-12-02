@@ -7,11 +7,11 @@ import { site } from '@/data/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: 'TG Copilot | Telegram Ads Agency & Advertising Platform', template: '%s | TG Copilot' },
+  title: { default: 'TG Copilot | Free Chrome Extension for Telegram Marketing', template: '%s | TG Copilot' },
   description: site.description,
   applicationName: 'TG Copilot',
-  keywords: ['Telegram ads', 'Telegram advertising agency', 'Telegram Ads management', 'Telegram channel promotion', 'Telegram channel marketplace', 'buy Telegram ads'],
-  openGraph: { type: 'website', siteName: 'TG Copilot', url: site.url, title: 'TG Copilot | Telegram Ads Agency & Advertising Platform', description: site.description, locale: 'en_US' },
+  keywords: ['Telegram marketing Chrome extension', 'free Telegram extension', 'bulk add Telegram channels', 'Telegram ads', 'Telegram advertising agency', 'Telegram Ads management', 'Telegram channel promotion', 'Telegram channel marketplace', 'buy Telegram ads'],
+  openGraph: { type: 'website', siteName: 'TG Copilot', url: site.url, title: 'TG Copilot | Free Chrome Extension for Telegram Marketing', description: site.description, locale: 'en_US' },
   twitter: { card: 'summary_large_image', title: 'TG Copilot', description: site.description },
   alternates: { canonical: '/' },
   icons: { icon: '/favicon.svg' },

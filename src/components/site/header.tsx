@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Download, Menu, X } from 'lucide-react';
+import { extension } from '@/data/extension';
 import { mainNav, type NavGroup } from '@/data/navigation';
 import { Icon } from '@/components/ui/icon';
-import { ButtonLink } from '@/components/ui/button';
+import { ButtonLink, buttonClass } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Logo } from './logo';
 
@@ -20,7 +21,7 @@ function DesktopDropdown({ group, open, onOpen, onClose, active }: { group: NavG
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => (open ? onClose() : onOpen())}
-        className={cn('flex h-10 items-center gap-1 rounded-full px-3.5 text-[15px] font-medium text-ink-2 transition-colors hover:bg-sky hover:text-brand', (open || active) && 'text-brand')}
+        className={cn('flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[14.5px] xl:px-3.5 xl:text-[15px] font-medium text-ink-2 transition-colors hover:bg-sky hover:text-brand', (open || active) && 'text-brand')}
       >
         {group.label}
         <ChevronDown className={cn('h-4 w-4 transition-transform', open && 'rotate-180')} aria-hidden="true" />
@@ -69,7 +70,7 @@ function DesktopDropdown({ group, open, onOpen, onClose, active }: { group: NavG
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ downloadUrl = null }: { downloadUrl?: string | null }) {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -116,7 +117,7 @@ export function SiteHeader() {
                 key={group.label}
                 href={group.href!}
                 aria-current={isActive(group.href) ? 'page' : undefined}
-                className={cn('flex h-10 items-center rounded-full px-3.5 text-[15px] font-medium text-ink-2 transition-colors hover:bg-sky hover:text-brand', isActive(group.href) && 'bg-sky text-brand')}
+                className={cn('flex h-10 items-center whitespace-nowrap rounded-full px-2.5 text-[14.5px] xl:px-3.5 xl:text-[15px] font-medium text-ink-2 transition-colors hover:bg-sky hover:text-brand', isActive(group.href) && 'bg-sky text-brand')}
               >
                 {group.label}
               </Link>
@@ -125,7 +126,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <ButtonLink href="/contact" size="sm" className="group rounded-full px-5">Get started<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></ButtonLink>
+          <ExtensionCta downloadUrl={downloadUrl} size="sm" className="rounded-full px-4 xl:px-5" />
         </div>
 
         <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -184,8 +185,8 @@ export function SiteHeader() {
                 )}
               </nav>
               <div className="grid gap-2 border-t border-line p-5">
-                <ButtonLink href="/contact" size="lg">Get started</ButtonLink>
-                <ButtonLink href="/services" variant="secondary" size="lg">Explore services</ButtonLink>
+                <ExtensionCta downloadUrl={downloadUrl} size="lg" />
+                <ButtonLink href="/services" variant="secondary" size="lg">Explore our services</ButtonLink>
               </div>
             </Dialog.Content>
           </Dialog.Portal>
@@ -193,4 +194,15 @@ export function SiteHeader() {
       </div>
     </header>
   );
+}
+
+/** Client-side twin of ExtensionDownloadButton: the layout passes the resolved download URL in. */
+function ExtensionCta({ downloadUrl, size, className }: { downloadUrl: string | null; size: 'sm' | 'lg'; className?: string }) {
+  const cls = buttonClass('primary', size, className);
+  const icon = <Download className="h-4 w-4" aria-hidden="true" />;
+  if (downloadUrl) {
+    const external = /^https?:\/\//.test(downloadUrl);
+    return <a href={downloadUrl} className={cls} data-integration="extension-download" {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : { download: extension.fileName })}>{icon}{extension.ctaLabel}</a>;
+  }
+  return <Link href={extension.ctaHref} className={cls} data-integration="extension-download-pending">{icon}{extension.ctaLabel}</Link>;
 }

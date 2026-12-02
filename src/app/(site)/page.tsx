@@ -1,9 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import { Hero } from '@/components/home/hero';
-import { NicheMarquee } from '@/components/home/niche-marquee';
 import { ServicesShowcase } from '@/components/home/services-showcase';
 import { HowItWorks } from '@/components/home/how-it-works';
-import { ExtensionSection } from '@/components/home/extension-section';
+import { ExtensionFeatures } from '@/components/home/extension-features';
 import { WhyUs } from '@/components/home/why-us';
 import { ClosingCta } from '@/components/home/closing-cta';
 import Link from 'next/link';
@@ -18,11 +17,11 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <NicheMarquee />
-      <ServicesShowcase />
-      <HowItWorks />
-      <ExtensionSection />
+      <ExtensionFeatures />
+      <HowItWorks variant="extension" />
       <WhyUs />
+      <ServicesShowcase />
+      <HowItWorks variant="services" />
 
       <section id="resources" className="relative bg-gradient-to-b from-white to-mist py-24 sm:py-28 lg:py-32">
         <Container className="flex flex-col gap-12">
@@ -43,7 +42,13 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <ClosingCta />
+      <ClosingCta
+        extension
+        title="Get the free TG Copilot extension"
+        text="Add channels in bulk, expand with similar channels and track views, all from Chrome. Free to download and use."
+        secondary={{ label: 'Talk to our team', href: '/contact' }}
+        note="Prefer experts to run your campaigns? We reply within one working day."
+      />
     </>
   );
 }

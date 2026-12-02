@@ -1,12 +1,12 @@
-import { Award, BadgeCheck, ChartColumn, Headphones, Link2, Target, Zap } from 'lucide-react';
+import { Gift, Award, BadgeCheck, ChartColumn, Headphones, Link2, Target } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/button';
 import { Container } from '@/components/ui/layout';
 import { InView, Reveal } from '@/components/motion/reveal';
 
 const reasons = [
+  { icon: Gift, title: 'A free tool to start with', text: 'Use the free Chrome extension to build channel lists and track views on your own, at no cost.', tone: 'from-cyan to-tg' },
   { icon: Award, title: 'Telegram advertising expertise', text: 'Telegram is all we do. We know the formats, the policies and which channels deliver real readers.', tone: 'from-tg to-brand' },
   { icon: Target, title: 'Relevant channel targeting', text: 'We start from your buyer and place ads only where that audience reads, by niche, language and region.', tone: 'from-violet to-[#8f7bff]' },
-  { icon: Zap, title: 'Efficient campaign management', text: 'Setup, bookings, creatives and moderation handled for you, with budgets watched every day.', tone: 'from-cyan to-tg' },
   { icon: ChartColumn, title: 'Transparent reporting', text: 'Every placement listed with proof, and spend shown next to clicks, joins and conversions.', tone: 'from-mint to-[#0f8a63]' },
   { icon: Headphones, title: 'Dedicated support', text: 'A named campaign manager on Telegram and email, replying within one working day.', tone: 'from-[#f59e0b] to-[#e07a00]' },
 ];
@@ -62,8 +62,8 @@ export function WhyUs() {
         <div className="flex flex-col gap-8 lg:sticky lg:top-28 lg:self-start">
           <Reveal className="flex flex-col gap-4">
             <p className="text-[15px] font-semibold text-brand">Why choose TG Copilot</p>
-            <h2 className="text-[34px] font-bold leading-[1.04] tracking-[-0.035em] sm:text-[46px] lg:text-[52px]">A partner that knows Telegram <span className="text-gradient">inside out</span></h2>
-            <p className="text-lg text-muted">Telegram advertising rewards people who know the channels. Here is what you can expect on every campaign.</p>
+            <h2 className="text-[34px] font-bold leading-[1.04] tracking-[-0.035em] sm:text-[46px] lg:text-[52px]">Free tools and expert help, <span className="text-gradient">in one place</span></h2>
+            <p className="text-lg text-muted">Start with the free extension and bring in our team whenever you want campaigns run for you. Built by people who work on Telegram every day.</p>
           </Reveal>
           <Reveal variant="scale" delay={0.1}><ReportCard /></Reveal>
         </div>

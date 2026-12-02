@@ -2,7 +2,7 @@ import { ArrowRight, Send } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/button';
 import { Container } from '@/components/ui/layout';
 import { Reveal } from '@/components/motion/reveal';
-import { telegramUrl } from '@/data/site';
+import { ExtensionDownloadButton } from '@/components/site/extension-download-button';
 
 function Plane({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
@@ -17,13 +17,20 @@ export interface CtaProps {
   text?: string;
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
+  /** Make the free extension download the primary action (homepage). */
+  extension?: boolean;
+  note?: string;
 }
+
+const glass = 'border border-white/40 bg-white/10 shadow-none backdrop-blur hover:bg-white/20';
 
 export function ClosingCta({
   title = 'Ready to grow your brand on Telegram?',
   text = 'Tell us what you want to promote. We’ll reply within one working day with ideas, a plan and a clear quote.',
   primary = { label: 'Discuss your requirements', href: '/contact' },
   secondary,
+  extension = false,
+  note = 'Free consultation. No commitment until you approve the plan.',
 }: CtaProps = {}) {
   return (
     <section className="bg-white pb-24 pt-8 sm:pb-28">
@@ -50,14 +57,20 @@ export function ClosingCta({
               <h2 className="text-[34px] font-bold leading-[1.04] tracking-[-0.035em] text-white sm:text-[50px] lg:text-[58px]">{title}</h2>
               <p className="max-w-2xl text-lg text-white/90 sm:text-xl">{text}</p>
               <div className="flex flex-wrap justify-center gap-3">
-                <ButtonLink href={primary.href} variant="white" size="lg" className="group">{primary.label}<ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></ButtonLink>
-                {secondary ? (
-                  <ButtonLink href={secondary.href} size="lg" className="border border-white/40 bg-white/10 shadow-none backdrop-blur hover:bg-white/20">{secondary.label}</ButtonLink>
+                {extension ? (
+                  <ExtensionDownloadButton variant="white" />
                 ) : (
-                  <ButtonLink href={telegramUrl} size="lg" className="border border-white/40 bg-white/10 shadow-none backdrop-blur hover:bg-white/20"><Send className="h-5 w-5" aria-hidden="true" />Message us on Telegram</ButtonLink>
+                  <ButtonLink href={primary.href} variant="white" size="lg" className="group">{primary.label}<ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></ButtonLink>
+                )}
+                {extension ? (
+                  <ButtonLink href={(secondary ?? primary).href} size="lg" className={glass}><Send className="h-5 w-5" aria-hidden="true" />{(secondary ?? primary).label}</ButtonLink>
+                ) : secondary ? (
+                  <ButtonLink href={secondary.href} size="lg" className={glass}>{secondary.label}</ButtonLink>
+                ) : (
+                  <ExtensionDownloadButton className={glass} />
                 )}
               </div>
-              <p className="text-sm text-white/80">Free consultation. No commitment until you approve the plan.</p>
+              <p className="text-sm text-white/80">{note}</p>
             </div>
           </div>
         </Reveal>

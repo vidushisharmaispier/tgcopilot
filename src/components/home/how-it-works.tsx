@@ -1,8 +1,12 @@
-import { ClipboardList, Compass, Rocket, LineChart, Check } from 'lucide-react';
+import { ClipboardList, Compass, Rocket, LineChart, Check, Download, Puzzle, Layers, ChartColumn, Cloud } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { extensionSteps } from '@/data/extension';
 import { Container } from '@/components/ui/layout';
 import { InView, Reveal } from '@/components/motion/reveal';
 
-const steps = [
+type Step = { icon: LucideIcon; title: string; text: string; chip: React.ReactNode };
+
+const serviceSteps: Step[] = [
   {
     icon: ClipboardList, title: 'Share your requirements',
     text: 'Tell us about your product, audience, goals and budget in a free consultation or through our contact form.',
@@ -27,21 +31,43 @@ const steps = [
   },
 ];
 
-export function HowItWorks() {
+const extIcons = [Download, Puzzle, Layers, ChartColumn];
+const extChips: React.ReactNode[] = [
+  <span key="a" className="rounded-full bg-tg-soft px-2.5 py-1 text-xs font-semibold text-brand">Free download</span>,
+  <span key="b" className="flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-xs font-semibold text-success"><Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />Added to Chrome</span>,
+  <span key="c" className="flex gap-1.5"><span className="rounded-full bg-tg-soft px-2.5 py-1 text-xs font-semibold text-brand">Bulk add</span><span className="rounded-full bg-violet-soft px-2.5 py-1 text-xs font-semibold text-violet">Similar</span></span>,
+  <span key="d" className="flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-ink shadow-sm"><Cloud className="h-3.5 w-3.5 text-brand" aria-hidden="true" />Saved, views tracked</span>,
+];
+const extSteps: Step[] = extensionSteps.map((s, i) => ({ ...s, icon: extIcons[i], chip: extChips[i] }));
+
+const variants = {
+  services: {
+    id: 'how-it-works', kicker: 'How our services work', title: 'From brief to results in', highlight: 'four simple steps',
+    text: 'When you want experts to run your campaigns. A transparent process: you always know what happens next and what it costs.', steps: serviceSteps, bg: 'bg-[linear-gradient(180deg,#f5f9fd_0%,#ffffff_100%)]',
+  },
+  extension: {
+    id: 'how-extension-works', kicker: 'How the extension works', title: 'Up and running in', highlight: 'a few minutes',
+    text: 'No account and no setup calls. Download the extension, add it to Chrome and start building your channel lists.', steps: extSteps, bg: 'bg-white',
+  },
+};
+
+export function HowItWorks({ variant = 'services' }: { variant?: keyof typeof variants }) {
+  const v = variants[variant];
+  const steps = v.steps;
   return (
-    <section id="how-it-works" className="relative overflow-hidden bg-white py-24 sm:py-28 lg:py-32">
+    <section id={v.id} className={`relative overflow-hidden ${v.bg} py-24 sm:py-28 lg:py-32`}>
       <Container className="flex flex-col gap-16">
         <Reveal className="mx-auto flex max-w-[720px] flex-col items-center gap-4 text-center">
-          <p className="text-[15px] font-semibold text-brand">How it works</p>
-          <h2 className="text-[34px] font-bold leading-[1.04] tracking-[-0.035em] sm:text-[46px] lg:text-[54px]">From brief to results in <span className="text-gradient">four simple steps</span></h2>
-          <p className="text-lg text-muted">A transparent process. You always know what happens next and what it costs.</p>
+          <p className="text-[15px] font-semibold text-brand">{v.kicker}</p>
+          <h2 className="text-[34px] font-bold leading-[1.04] tracking-[-0.035em] sm:text-[46px] lg:text-[54px]">{v.title} <span className="text-gradient">{v.highlight}</span></h2>
+          <p className="text-lg text-muted">{v.text}</p>
         </Reveal>
 
         <InView className="relative">
           {/* connecting flight path (desktop) */}
           <svg className="pointer-events-none absolute left-0 right-0 top-10 hidden h-24 w-full lg:block" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="hiw-line" x1="0" x2="1"><stop offset="0" stopColor="#2aabee" /><stop offset="1" stopColor="#6e56f7" /></linearGradient></defs>
-            <path d="M150 40 C 300 -10, 340 90, 450 40 S 650 -10, 750 40 S 950 90, 1050 40" fill="none" stroke="url(#hiw-line)" strokeWidth="2.5" strokeDasharray="2 10" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <defs><linearGradient id={`hiw-line-${variant}`} x1="0" x2="1"><stop offset="0" stopColor="#2aabee" /><stop offset="1" stopColor="#6e56f7" /></linearGradient></defs>
+            <path d="M150 40 C 300 -10, 340 90, 450 40 S 650 -10, 750 40 S 950 90, 1050 40" fill="none" stroke={`url(#hiw-line-${variant})`} strokeWidth="2.5" strokeDasharray="2 10" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           </svg>
           <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (

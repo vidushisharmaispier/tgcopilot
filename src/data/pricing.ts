@@ -28,7 +28,7 @@ export const plans: Plan[] = [
     description: 'For marketers buying Telegram ads every month.',
     cta: { label: 'Start with Pro', href: '/register?plan=pro' },
     highlighted: true,
-    features: ['Book verified channels directly', 'AI Ad Engine included, no per-ad fee', 'Channel Discovery analytics', 'Unlimited saved channels and lists', 'Extension Pro features', 'Priority support'],
+    features: ['Book verified channels directly', 'AI Ad Engine included, no per-ad fee', 'Channel Discovery analytics', 'Unlimited saved channels and lists', 'Priority support'],
   },
   {
     key: 'agency',
@@ -45,7 +45,7 @@ export const comparison: { feature: string; values: [string | boolean, string | 
   { feature: 'AI Ad Engine', values: ['$0.50 per ad', 'Included', 'Included'] },
   { feature: 'Channel Discovery analytics', values: [false, true, true] },
   { feature: 'Saved channel lists', values: ['20 channels', 'Unlimited', 'Unlimited'] },
-  { feature: 'Chrome extension', values: ['Free features', 'Pro features', 'Pro features'] },
+  { feature: 'Chrome extension', values: ['Free', 'Free', 'Free'] },
   { feature: 'Client workspaces', values: [false, false, true] },
   { feature: 'White-label reports', values: [false, false, true] },
   { feature: 'Support', values: ['Email', 'Priority', 'Dedicated manager'] },
